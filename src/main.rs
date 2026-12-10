@@ -1,4 +1,5 @@
 mod node;
+mod tree;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let root = std::env::current_dir()?;
