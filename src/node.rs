@@ -2,7 +2,7 @@ use std::path::{Path, PathBuf};
 
 pub type NodeId = usize;
 
-struct Node {
+pub struct Node {
     path: PathBuf,
     parent: Option<NodeId>,
     children: Vec<NodeId>,
@@ -14,12 +14,12 @@ impl Node {
         Self { path, parent, children: Vec::new(), loaded: false }
     }
 
-    pub fn add_child(&mut self, id: NodeId) {
-        self.children.push(id);
-    }
+    pub fn path(&self) -> &Path { &self.path }
+    pub fn parent(&self) -> Option<NodeId> { self.parent }
+    pub fn children(&self) -> &[NodeId] { &self.children }
+    pub fn is_loaded(&self) -> bool { self.loaded }
 
-    pub fn path(&self) -> &Path {
-        &self.path
-    }
+    pub fn add_child(&mut self, id: NodeId) { self.children.push(id); }
+    pub fn mark_loaded(&mut self) { self.loaded = true; }
 }
 

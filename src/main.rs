@@ -1,3 +1,5 @@
+mod node;
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let root = std::env::current_dir()?;
     let entries = std::fs::read_dir(&root)?;
